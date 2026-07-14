@@ -1,0 +1,27 @@
+backend:
+  name: git-gateway
+  branch: main
+
+local_backend: true
+
+media_folder: "src/images"
+public_folder: "/images"
+
+collections:
+  - name: "posts"
+    label: "記事"
+    label_singular: "記事"
+    folder: "src/posts"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "タイトル", name: "title", widget: "string" }
+      - { label: "日付", name: "date", widget: "datetime" }
+      - label: "カテゴリ"
+        name: "category"
+        widget: "select"
+        options:
+          - { label: "税務", value: "zeimu" }
+          - { label: "労務・社会保険", value: "roumu" }
+          - { label: "助成金・補助金", value: "josei" }
+      - { label: "本文", name: "body", widget: "markdown" }
